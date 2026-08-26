@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рулетка</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    .roulette {
+      width: 90%;
+      max-width: 700px;
+      margin: 40px auto;
+      overflow: hidden;
+      border: 3px solid #444;
+      border-radius: 15px;
+      background: #1f2937;
+    }
+
+    .track {
+      display: flex;
+      gap: 10px;
+      padding: 20px;
+      width: max-content;
+      transition: transform 5s cubic-bezier(0.15, 0.8, 0.2, 1);
+    }
+
+    .item {
+      width: 120px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #374151;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .pointer {
+      font-size: 35px;
+      color: #facc15;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 20px;
+      font-weight: bold;
+      border: 0;
+      border-radius: 10px;
+      background: #22c55e;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎰 Рулетка</h1>
+
+  <div class="pointer">▼</div>
+
+  <div class="roulette">
+    <div class="track" id="track"></div>
+  </div>
+
+  <button id="spin">КРУТИТЬ</button>
+
+  <div id="result"></div>
+
+  <script>
+    const prizes = [
+      "Мимо",
+      "25 алмаз",
+      "100 алмаз",
+      "Мимо",
+      "300 алмаз",
+      "500 алмаз",
+      "1000 алмаз",
+      "Мимо",
+      "2000 алмаз",
+      "5000 алмаз",
+      "Мимо",
+      "Акаунт"
+    ];
+
+    const track = document.getElementById("track");
+    const button = document.getElementById("spin");
+    const result = document.getElementById("result");
+
+    let items = [];
+
+    for (let i = 0; i < 60; i++) {
+      const prize = prizes[i % prizes.length];
+
+      const div = document.createElement("div");
+      div.className = "item";
+      div.textContent = prize;
+
+      track.appendChild(div);
+      items.push(div);
+    }
+
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      result.textContent = "";
+
+      const winnerIndex = 45;
+
+      const itemWidth = 130;
+      const centerOffset = 260;
+
+      const move = winnerIndex * itemWidth - centerOffset;
+
+      track.style.transform = `translateX(-${move}px)`;
+
+      setTimeout(() => {
+        result.textContent =
+          "🎉 Выпало: " + items[winnerIndex].textContent;
+
+        button.disabled = false;
+      }, 5200);
+    });
+  </script>
+
+</body>
+</html>
