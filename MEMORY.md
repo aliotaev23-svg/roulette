@@ -1,0 +1,2 @@
+- [Somoni wallet deposits](somoni-wallet-payments.md) — credit TJS only after server-verified provider payment or administrator approval; keep money separate from tickets.
+- [Clerk React compatibility](clerk-react-compatibility.md) — Clerk React 6.x requires an app-local React 19.1.4 patch to preserve the shared Expo pin.
