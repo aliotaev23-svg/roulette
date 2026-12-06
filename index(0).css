@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@layer theme, base, clerk, components, utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+:root,
+.dark {
+  color-scheme: dark;
+  --background: 224 34% 6%;
+  --foreground: 210 24% 94%;
+  --card: 224 30% 10%;
+  --card-foreground: 210 24% 94%;
+  --popover: 224 30% 10%;
+  --popover-foreground: 210 24% 94%;
+  --primary: 187 100% 45%;
+  --primary-foreground: 224 34% 6%;
+  --secondary: 224 24% 16%;
+  --secondary-foreground: 210 24% 94%;
+  --muted: 222 24% 15%;
+  --muted-foreground: 218 16% 57%;
+  --accent: 43 92% 62%;
+  --accent-foreground: 224 34% 6%;
+  --destructive: 0 69% 57%;
+  --destructive-foreground: 210 24% 94%;
+  --border: 222 24% 19%;
+  --input: 222 24% 19%;
+  --ring: 187 100% 45%;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #070a12;
+    color: #e8edf3;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Reset app root height to be full screen as well to allow children to max out */
+  #root {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.auth-scene {
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(0, 194, 209, .12), transparent 42%),
+    linear-gradient(145deg, #0b1019 0%, #080b13 54%, #0e1119 100%);
+}
+
+.auth-scene::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: '';
+  opacity: .18;
+  background-image: radial-gradient(rgba(201, 221, 228, .34) .55px, transparent .55px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.auth-panel {
+  position: relative;
+  z-index: 1;
+  animation: auth-arrive .48s cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes auth-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cl-formFieldInput::placeholder {
+  color: #647087;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-panel { animation: none; }
+}

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Crokodil Roulette"
+version = "1.0.0"
+id = "artifacts/crokodil-roulette"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26186
+
+[services.development]
+run = "pnpm --filter @workspace/crokodil-roulette run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crokodil-roulette", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/crokodil-roulette/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26186"
+BASE_PATH = "/"
